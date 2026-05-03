@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --bg: #f5f0e8;
+  --card-bg: #fffdf8;
+  --ink: #1a1a1a;
+  --muted: #7a7060;
+  --accent: #c0392b;
+  --accent-light: #f9eae8;
+  --border: #e0d8cc;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 0.25rem;
+}
+
+header, body > h1 {
+  margin-bottom: 2rem;
+}
+
+/* Add Book Button */
+#newBooks {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-bottom: 2.5rem;
+  display: block;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#newBooks:hover {
+  background-color: #a93226;
+  transform: translateY(-1px);
+}
+
+/* Book Cards Grid */
+#bookCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Individual Book Card */
+#bookCards > div {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#bookCards > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.12);
+}
+
+#bookCards h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+
+#bookCards p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* Card Buttons */
+#bookCards button {
+  margin-top: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: 1px solid var(--border);
+}
+
+#bookCards button:first-of-type {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: #e8c4bf;
+}
+
+#bookCards button:first-of-type:hover {
+  background: var(--accent);
+  color: white;
+}
+
+#bookCards button:last-of-type {
+  background: transparent;
+  color: var(--muted);
+}
+
+#bookCards button:last-of-type:hover {
+  background: #f0ebe3;
+  color: var(--ink);
+}
+
+/* Dialog / Modal */
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2rem;
+  background: var(--card-bg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  min-width: 320px;
+  font-family: 'DM Sans', sans-serif;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(2px);
+}
+
+dialog input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s;
+}
+
+dialog input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+dialog label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+dialog input[type="checkbox"] {
+  width: auto;
+  display: inline;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+dialog button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  background: var(--accent);
+  color: white;
+  transition: background 0.2s;
+  align-items: center;
+}
+
+dialog button:hover {
+  background: #a93226;
+}

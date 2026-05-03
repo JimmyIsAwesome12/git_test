@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <h1> Welcome </h1>
+    <button id="newBooks"> Add new books </button>
+    <dialog id="bookDialog">
+        <input type="text" id="title" placeholder="Title">
+        <input type="text" id="author" placeholder="author">
+        <input type="number" id="pages" placeholder="pages">
+        <label for="status">Read?</label>
+        <input type="checkbox" id="status">
+        <button onclick="displayInput()">Submit</button>
+    </dialog>
+    <div id="bookCards"></div>
+    <script src="script.js"></script>
+</body>
+</html>
