@@ -47,7 +47,7 @@ function displayInput() {
     const bookPages = document.getElementById('pages').value;
     const bookStatus = document.getElementById('status').checked;
     addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
-    newDialog.close();
+    newDialog.close();  
     document.getElementById("bookCards").innerHTML = "";
     displayBooks();
 }
